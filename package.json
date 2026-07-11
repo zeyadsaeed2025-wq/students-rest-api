@@ -1,0 +1,22 @@
+{
+  "name": "students-rest-api",
+  "version": "1.0.0",
+  "description": "A learning project demonstrating Node.js core 'fs' and 'http' modules by building a file-system-backed REST API for managing students, without any external frameworks (no Express).",
+  "main": "index.js",
+  "scripts": {
+    "start": "node index.js",
+    "fs-practice": "node fs-practice/fsPractice.js"
+  },
+  "keywords": [
+    "nodejs",
+    "fs-module",
+    "http-module",
+    "rest-api",
+    "learning-project"
+  ],
+  "author": "Zeyad",
+  "license": "MIT",
+  "engines": {
+    "node": ">=14.0.0"
+  }
+}

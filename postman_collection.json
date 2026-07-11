@@ -1,0 +1,158 @@
+{
+  "info": {
+    "name": "Students REST API (Node.js http module)",
+    "description": "Postman collection for testing the Students REST API built with only the built-in Node.js 'http' module (no Express). Base URL: http://localhost:3000",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    { "key": "baseUrl", "value": "http://localhost:3000" }
+  ],
+  "item": [
+    {
+      "name": "GET /students - list all students",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": { "raw": "{{baseUrl}}/students", "host": ["{{baseUrl}}"], "path": ["students"] }
+      },
+      "response": []
+    },
+    {
+      "name": "GET /student?id=1 - single student (Bonus 1)",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/student?id=1",
+          "host": ["{{baseUrl}}"],
+          "path": ["student"],
+          "query": [{ "key": "id", "value": "1" }]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "GET /student?id=999 - not found",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/student?id=999",
+          "host": ["{{baseUrl}}"],
+          "path": ["student"],
+          "query": [{ "key": "id", "value": "999" }]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "POST /students - create student (valid)",
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"name\": \"Layla Ahmed\",\n  \"age\": 22,\n  \"grade\": \"A\"\n}"
+        },
+        "url": { "raw": "{{baseUrl}}/students", "host": ["{{baseUrl}}"], "path": ["students"] }
+      },
+      "response": []
+    },
+    {
+      "name": "POST /students - invalid (missing age)",
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"name\": \"NoAge\",\n  \"grade\": \"B\"\n}"
+        },
+        "url": { "raw": "{{baseUrl}}/students", "host": ["{{baseUrl}}"], "path": ["students"] }
+      },
+      "response": []
+    },
+    {
+      "name": "POST /students - malformed JSON",
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "body": {
+          "mode": "raw",
+          "raw": "{ this is not valid json "
+        },
+        "url": { "raw": "{{baseUrl}}/students", "host": ["{{baseUrl}}"], "path": ["students"] }
+      },
+      "response": []
+    },
+    {
+      "name": "PUT /students - update student (valid)",
+      "request": {
+        "method": "PUT",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"id\": 1,\n  \"grade\": \"A+\"\n}"
+        },
+        "url": { "raw": "{{baseUrl}}/students", "host": ["{{baseUrl}}"], "path": ["students"] }
+      },
+      "response": []
+    },
+    {
+      "name": "PUT /students - missing id",
+      "request": {
+        "method": "PUT",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"grade\": \"A+\"\n}"
+        },
+        "url": { "raw": "{{baseUrl}}/students", "host": ["{{baseUrl}}"], "path": ["students"] }
+      },
+      "response": []
+    },
+    {
+      "name": "DELETE /students - delete student (valid)",
+      "request": {
+        "method": "DELETE",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"id\": 4\n}"
+        },
+        "url": { "raw": "{{baseUrl}}/students", "host": ["{{baseUrl}}"], "path": ["students"] }
+      },
+      "response": []
+    },
+    {
+      "name": "DELETE /students - missing id",
+      "request": {
+        "method": "DELETE",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "body": {
+          "mode": "raw",
+          "raw": "{}"
+        },
+        "url": { "raw": "{{baseUrl}}/students", "host": ["{{baseUrl}}"], "path": ["students"] }
+      },
+      "response": []
+    },
+    {
+      "name": "Invalid route - 404",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": { "raw": "{{baseUrl}}/unknown", "host": ["{{baseUrl}}"], "path": ["unknown"] }
+      },
+      "response": []
+    },
+    {
+      "name": "Invalid method on /students - 405",
+      "request": {
+        "method": "PATCH",
+        "header": [],
+        "url": { "raw": "{{baseUrl}}/students", "host": ["{{baseUrl}}"], "path": ["students"] }
+      },
+      "response": []
+    }
+  ]
+}
